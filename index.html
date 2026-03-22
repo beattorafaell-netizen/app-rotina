@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeXP — Produtividade Gamificada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =============================================
+     ESTRUTURA PRINCIPAL DO APP
+     - nav lateral (desktop) / bottom nav (mobile)
+     - área de conteúdo principal
+     - modais
+============================================= -->
+
+<!-- TOPO MOBILE -->
+<header class="mobile-header">
+  <div class="mobile-header-left">
+    <span class="logo-text">Life<span class="accent">XP</span></span>
+  </div>
+  <div class="mobile-header-right" id="mobile-xp-display">
+    <span class="xp-icon">⚡</span>
+    <span id="header-xp">0 XP</span>
+  </div>
+</header>
+
+<!-- LAYOUT PRINCIPAL -->
+<div class="app-layout">
+
+  <!-- SIDEBAR DESKTOP -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-text">Life<span class="accent">XP</span></span>
+      <p class="logo-sub">Produtividade Gamificada</p>
+    </div>
+
+    <!-- PERFIL/XP NA SIDEBAR -->
+    <div class="sidebar-profile" id="sidebar-profile">
+      <!-- preenchido via JS -->
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <ul class="nav-list">
+      <li><button class="nav-btn active" data-page="home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Início</span>
+      </button></li>
+      <li><button class="nav-btn" data-page="tasks">
+        <span class="nav-icon">✅</span><span class="nav-label">Tarefas</span>
+      </button></li>
+      <li><button class="nav-btn" data-page="habits">
+        <span class="nav-icon">🔥</span><span class="nav-label">Hábitos</span>
+      </button></li>
+      <li><button class="nav-btn" data-page="goals">
+        <span class="nav-icon">🎯</span><span class="nav-label">Metas</span>
+      </button></li>
+      <li><button class="nav-btn" data-page="routines">
+        <span class="nav-icon">🔄</span><span class="nav-label">Rotinas</span>
+      </button></li>
+      <li><button class="nav-btn" data-page="rewards">
+        <span class="nav-icon">🎁</span><span class="nav-label">Recompensas</span>
+      </button></li>
+      <li><button class="nav-btn" data-page="notes">
+        <span class="nav-icon">📝</span><span class="nav-label">Notas</span>
+      </button></li>
+      <li><button class="nav-btn" data-page="score">
+        <span class="nav-icon">🏆</span><span class="nav-label">Pontuação</span>
+      </button></li>
+    </ul>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content" id="main-content">
+    <!-- páginas injetadas via JS -->
+  </main>
+</div>
+
+<!-- NAVEGAÇÃO BOTTOM (MOBILE) -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bottom-btn active" data-page="home"><span>🏠</span><small>Início</small></button>
+  <button class="bottom-btn" data-page="tasks"><span>✅</span><small>Tarefas</small></button>
+  <button class="bottom-btn" data-page="habits"><span>🔥</span><small>Hábitos</small></button>
+  <button class="bottom-btn" data-page="goals"><span>🎯</span><small>Metas</small></button>
+  <button class="bottom-btn" data-page="routines"><span>🔄</span><small>Rotinas</small></button>
+  <button class="bottom-btn" data-page="rewards"><span>🎁</span><small>Prêmios</small></button>
+  <button class="bottom-btn" data-page="notes"><span>📝</span><small>Notas</small></button>
+  <button class="bottom-btn" data-page="score"><span>🏆</span><small>XP</small></button>
+</nav>
+
+<!-- =============================================
+     MODAIS GLOBAIS
+============================================= -->
+
+<!-- Modal genérico -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- Toast de notificação -->
+<div class="toast hidden" id="toast"></div>
+
+<!-- Scripts -->
+<script src="storage.js"></script>
+<script src="engine.js"></script>
+<script src="pages/home.js"></script>
+<script src="pages/tasks.js"></script>
+<script src="pages/habits.js"></script>
+<script src="pages/goals.js"></script>
+<script src="pages/routines.js"></script>
+<script src="pages/rewards.js"></script>
+<script src="pages/notes.js"></script>
+<script src="pages/score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
